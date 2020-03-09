@@ -43,7 +43,11 @@ State Conductor flows are defined using a subset of [Amazon States Language (ASL
 
 ## mlDomain <a name="mldomain"></a>
 
-_TODO_
+A _State Conductor_ custom block used to define the set of documents to which this state machine will apply.  If more than one context is defined they are "OR'd" together (ie: a document matching any of the contexts will be considered in-scope for this state machine).  If no contexts are defined, then no document's will have this state machine automatically applied; however documents can be manually added via API calls.
+
+* **context** - an array of scoping rules to define documents this state machine should be applied to.
+  * **scope** - the scope of the corresponding value field.  One of "collection", "directory", or "query".
+  * **value** - the value of the collection, directory, or serialized cts-query to match documents against.
 
 ```json
 {
