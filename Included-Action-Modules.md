@@ -1,9 +1,15 @@
-The MarkLogic State Conductor includes several out-of-the-box action modules.  These action modules can be invoked as a *Resource* in _Task_ states.
+The MarkLogic State Conductor includes several out-of-the-box action modules.  These action modules can be invoked as a **Resource** in _Task_ states.
 
 ***
 # Common Actions
 
 ## Add a collection to a document
+`/state-conductor/actions/common/examples/add-collections.sjs`
+
+Adds the provided collection(s) to the in-process document.
+
+Parameters:
+* **collections** - (Array) the collection(s) to add
 ```json
 {
   "Type": "Task",
@@ -16,6 +22,17 @@ The MarkLogic State Conductor includes several out-of-the-box action modules.  T
 ```
 
 ## Split a text document
+`/state-conductor/actions/common/text-file-splitter.sjs`
+
+Splits a delimited text document into individual files.  The split files are persisted using the supplied configurations.  The content of the in-process document must be a text node, otherwise an exception will be raised.
+
+Parameters:
+* **delimiterPattern** - (String) The pattern used for splitting the source document's content.  Defaults to "\n".
+* **skipHeader** - (Boolean) If the first line of content should be skipped.  Defaults to _true_.
+* **skipTrailingEOF** - (Boolean) If the final empty line of content should be skipped.  Defaults to _false_.
+* **targetPrefix** - (String) Directory prefix to use when saving the split documents.  Defaults to the in-process document's uri.
+* **targetExtension** - (String) File extension to use when saving the split documents.  Defaults to ".txt".
+* **targetCollections** - (Array) List of collections to apply to the split documents.
 ```json
 {
   "Type": "Task",
