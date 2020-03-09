@@ -68,9 +68,23 @@ A _State Conductor_ custom block used to define the set of documents to which th
 }
 ```
 
-## State (Type="Task") <a name="task"></a>
+## Task State <a name="task"></a>
 
-_TODO_
+A task state performs a unit of work by executing code identified by the state's _Resource_ field.
+
+* **Type** - "Task"
+* Comment - Holds a human-readable description of the state
+* **Next** - The name of the next state that is run when the current state finishes.  One of "Next" or "End" is required.
+* **End** - Designates this state as a terminal state (end of execution) if set to true.  There can be any number of terminal states per state machine.  One of "Next" or "End" is required.
+* **Resource** - A URI referencing a MarkLogic SJS module that idenfies the specific task to execute.
+* Parameters - Used to pass information to the API actions of connected resources. The parameters can use a mix of static JSON ~~and JsonPath~~.
+* Catch - An array of objects, called Catchers, that define a fallback state. This state is executed if the state encounters runtime errors and its retry policy is exhausted or isn't defined. For more information, see Fallback States
+* ~~InputPath~~ - A path that selects a portion of the state's input to be passed to the state's task for processing.  If omitted, it has the value of "$" which designates the entire input.
+* ~~OutputPath~~ - A path that selects a portion of the state's input to be passed to the state's output. If omitted, it has the value "$" which designates the entire input.
+* ~~ResultPath~~ - Specifies where (in the input) to place the results of executing the task that's specified in Resource. The input is then filtered as specified by the OutputPath field (if present) before being used as the state's output.
+* ~~Retry~~ - An array of objects, called Retriers, that define a retry policy if the state encounters runtime errors.
+* ~~TimeoutSeconds~~ - If the task runs longer than the specified seconds, this state fails with a States.Timeout error name. Must be a positive, non-zero integer. If not provided, the default value is 99999999.
+* ~~HeartbeatSeconds~~ - If more time than the specified seconds elapses between heartbeats from the task, this state fails with a States.Timeout error name. Must be a positive, non-zero integer less than the number of seconds specified in the TimeoutSeconds field. If not provided, the default value is 99999999.
 
 ```json
 {
@@ -94,9 +108,12 @@ _TODO_
 }
 ```
 
-## State (Type="Choice") <a name="choice"></a>
+## Choice State <a name="choice"></a>
 
 _TODO_
+
+* **Type** - "Choice"
+* Comment - Holds a human-readable description of the state
 
 ```json
 {
@@ -131,23 +148,55 @@ _TODO_
 }
 ```
 
-## State (Type="Pass") <a name="pass"></a>
+## Pass State <a name="pass"></a>
 
-_TODO_
+The pass state simply works as a pass-through, performing no work.  Pass states are useful when constructing and debugging state machines.
 
-```json
-```
-
-## State (Type="Succeed") <a name="succeed"></a>
-
-_TODO_
-
-```json
-```
-
-## State (Type="Fail") <a name="fail"></a>
-
-_TODO_
+* **Type** - "Pass"
+* Comment - Holds a human-readable description of the state
+* **Next** - The name of the next state that is run when the current state finishes.  One of "Next" or "End" is required.
+* ~~Parameters~~ - Create a collection of key-value pairs that will be passed as input. Values can be static, or selected from the input with a path.
+* ~~Result~~ - Treated as the output of a virtual task to be passed to the next state, and filtered as specified by the ResultPath field (if present)
+* ~~ResultPath~~ - Specifies where (in the input) to place the "output" of the virtual task specified in Result. The input is further filtered as specified by the OutputPath field (if present) before being used as the state's output.
 
 ```json
+{
+  "Type": "Pass",
+  "Comment": "no-op",
+  "Next": "do-next"
+}
 ```
+
+## Succeed State <a name="succeed"></a>
+
+The succeed state terminates a state machine successfully.  The succeed state is a useful target for choice-state branches that don't do anything except terminate the state machine.
+
+* **Type** - "Succeed"
+* Comment - Holds a human-readable description of the state
+
+```json
+{
+  "Type": "Succeed",
+  "Comment": "State machine processing completed successfully"
+}
+```
+
+## Fail State <a name="fail"></a>
+
+The fail state terminates the state machine and marks it as a failure.
+
+* **Type** - "Fail"
+* Comment - Holds a human-readable description of the state
+* ~~Cause~~ - Provides a custom failure string that can be used for operational or diagnostic purposes.
+* ~~Error~~ - Provides an error name that can be used for error handling (Retry/Catch), operational, or diagnostic purposes.
+
+```json
+{
+  "Type": "Fail",
+  "Comment": "State machine processing terminated unsuccessfully"
+}
+```
+
+## Fallback States
+
+_TODO_
