@@ -54,6 +54,14 @@ Parameters:
 # Data Hub Framework Actions
 
 ## Invoke a DHF Flow (Full)
+`/state-conductor/actions/common/dhf/dhf5RunFlowAction.sjs`
+
+Runs the named Data Hub Framework 5 flow on the in-process document.  Each step of the named flow is executed in sequence; within its own transaction.  The result of each step is saved to the _Context_ of the State Conductor Job document.
+
+Parameters:
+* **flowName** - (String) The DHF flow name.
+* **flowOptions** - (Object) JSON options to pass to the DHF flow.
+
 ```json
 {
   "Type": "Task",
@@ -69,6 +77,14 @@ Parameters:
 ```
 
 ## Invoke a DHF Flow Step
+`/state-conductor/actions/common/dhf/dhf5RunFlowStepAction.sjs`
+
+Runs the given step of a Data Hub Framework 5 flow on the in-process document.  The result of the step is saved to the _Context_ of the State Conductor Job document.
+
+Parameters:
+* **flowName** - (String) The DHF flow name.
+* **step** - (Number) The step number to be executed.
+* **flowOptions** - (Object) JSON options to pass to the DHF flow.
 ```json
 {
   "Type": "Task",
@@ -85,6 +101,13 @@ Parameters:
 ```
 
 ## Create a document envelop
+`/state-conductor/actions/common/dhf/dhf5MakeEnvelopeStep.sjs`
+
+Executes the Data Hub Framework 5 "Make Envelope" function on the in-process document.
+
+Parameters:
+* **collections** - (Array) List of collection to be applied to the in-process document.
+
 ```json
 {
   "Type": "Task",
