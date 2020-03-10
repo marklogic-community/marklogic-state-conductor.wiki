@@ -83,7 +83,7 @@ A task state performs a unit of work by executing code identified by the state's
 * **End** - Designates this state as a terminal state (end of execution) if set to true.  There can be any number of terminal states per state machine.  One of "Next" or "End" is required.
 * **Resource** - A URI referencing a MarkLogic SJS module that idenfies the specific [Action Module](https://github.com/aclavio/marklogic-state-conductor/wiki/Action-Modules) to execute.
 * Parameters - Used to pass information to the API actions of connected resources. The parameters can use a mix of static JSON ~~and JsonPath~~.
-* Catch - An array of objects, called Catchers, that define a fallback state. This state is executed if the state encounters runtime errors and its retry policy is exhausted or isn't defined. For more information, see Fallback States.
+* Catch - An array of objects, called Catchers, that define a fallback state. This state is executed if the state encounters runtime errors and its retry policy is exhausted or isn't defined. For more information, see [Fallback States](#fallback-states).
 * ~~InputPath~~ - A path that selects a portion of the state's input to be passed to the state's task for processing.  If omitted, it has the value of "$" which designates the entire input.
 * ~~OutputPath~~ - A path that selects a portion of the state's input to be passed to the state's output. If omitted, it has the value "$" which designates the entire input.
 * ~~ResultPath~~ - Specifies where (in the input) to place the results of executing the task that's specified in Resource. The input is then filtered as specified by the OutputPath field (if present) before being used as the state's output.
@@ -124,7 +124,7 @@ A choice state adds branching logic to a state machine.  A choice state must hav
   * **Resource** - A URI referencing a MarkLogic SJS module that idenfies the specific [Condition Module](https://github.com/aclavio/marklogic-state-conductor/wiki/Condition-Modules) to execute.
   * **Next** - The state to transition to should this choice match.
   * Parameters - Used to pass information to the API actions of connected resources. The parameters can use a mix of static JSON ~~and JsonPath~~. __State Conductor__ custom.
-* Catch - An array of objects, called Catchers, that define a fallback state. This state is executed if the state encounters runtime errors and its retry policy is exhausted or isn't defined. For more information, see Fallback States.
+* Catch - An array of objects, called Catchers, that define a fallback state. This state is executed if the state encounters runtime errors and its retry policy is exhausted or isn't defined. For more information, see [Fallback States](#fallback-states).
 
 ```json
 {
