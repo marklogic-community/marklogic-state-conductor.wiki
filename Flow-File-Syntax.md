@@ -1,5 +1,3 @@
-# MarkLogic State Conductor - Flow File Syntax
-
 State Conductor flows are defined using a subset of [Amazon States Language (ASL)](https://states-language.net/spec.html).  The syntax below is directly derived from the ASL specification, with any customizations or omissions noted.
 
 1. [State Machine Definition](#top-level-fields)
@@ -10,12 +8,13 @@ State Conductor flows are defined using a subset of [Amazon States Language (ASL
     3. [Pass](#pass)
     4. [Succeed](#succeed)
     5. [Fail](#fail)
+4. [Fallback States](#fallback-states)
 
 > **Required** fields are indicated in **bold**.  
 > ~~Unsupported~~ fields are indicated with ~~strikethrough~~.  
 > Field names are case-sensitive. 
 
-## State Machine Definition (Top Level Fields) <a name="top-level-fields"></a>
+# State Machine Definition (Top Level Fields) <a name="top-level-fields"></a>
 
 * **Comment** - A human-readable description of the state machine.
 * **StartAt** - A string that must exactly match (is case sensitive) the name of one of the state objects.
@@ -41,7 +40,7 @@ State Conductor flows are defined using a subset of [Amazon States Language (ASL
 }
 ```
 
-## mlDomain <a name="mldomain"></a>
+# mlDomain <a name="mldomain"></a>
 
 A _State Conductor_ custom block used to define the set of documents to which this state machine will apply.  If more than one context is defined they are "OR'd" together (ie: a document matching any of the contexts will be considered in-scope for this state machine).  If no contexts are defined, then no document's will have this state machine automatically applied; however documents can be manually added via API calls.
 
@@ -67,6 +66,12 @@ A _State Conductor_ custom block used to define the set of documents to which th
     ]
 }
 ```
+
+# State Types
+
+_State Conductor_ flows are comprised of one or more States.  The following subset of ASL states are supported: Task, Choice, Pass, Succeed, and Fail.
+
+___
 
 ## Task State <a name="task"></a>
 
@@ -203,6 +208,6 @@ The fail state terminates the state machine and marks it as a failure.
 }
 ```
 
-## Fallback States
+# Fallback States <a name="fallback-states"></a>
 
 _TODO_
