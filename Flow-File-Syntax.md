@@ -6,8 +6,9 @@ State Conductor flows are defined using a subset of [Amazon States Language (ASL
     1. [Task](#task)
     2. [Choice](#choice)
     3. [Pass](#pass)
-    4. [Succeed](#succeed)
-    5. [Fail](#fail)
+    4. [Wait](#wait)
+    5. [Succeed](#succeed)
+    6. [Fail](#fail)
 4. [Fallback States](#fallback-states)
 
 > **Required** fields are indicated in **bold**.  
@@ -175,6 +176,33 @@ The pass state simply works as a pass-through, performing no work.  Pass states 
   "Type": "Pass",
   "Comment": "no-op",
   "Next": "do-next"
+}
+```
+
+## Wait State <a name="wait"></a>
+(Added in version 0.4.0)
+
+A Wait state ("Type": "Wait") delays the state machine from continuing. You can choose either an event based resuming or a time based resuming. Time base resuming allows for relative time, specified in seconds from when the state begins, or an absolute end time, specified as a timestamp.
+
+**The schedule task that checks for time based waiting happens once a minute. Granularity less than a minute is treated as a minute and will be resumed at the minute mark with schedule task**
+
+* **Type** - "wait"
+* Comment - Holds a human-readable description of the state
+* **Next** - The name of the next state that is run when the current state finishes.  One of "Next" or "End" is required.
+
+```json
+"wait_ten_seconds": {
+  "Type": "Wait",
+  "Seconds": 10,
+  "Next": "NextState"
+}
+```
+
+```json
+"wait_until" : {
+  "Type": "Wait",
+  "Timestamp": "2016-03-14T01:59:00Z",
+  "Next": "NextState"
 }
 ```
 
