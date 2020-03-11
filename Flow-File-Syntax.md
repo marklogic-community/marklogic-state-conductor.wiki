@@ -182,13 +182,19 @@ The pass state simply works as a pass-through, performing no work.  Pass states 
 ## Wait State <a name="wait"></a>
 (Added in version 0.4.0)
 
-A Wait state ("Type": "Wait") delays the state machine from continuing. You can choose either an event based resuming or a time based resuming. Time base resuming allows for relative time, specified in seconds from when the state begins, or an absolute end time, specified as a timestamp.
+A Wait state ("Type": "Wait") delays the state machine from continuing. You can choose either an event based resuming or a time based resuming. Event base resuming waits for an event to get emitted. There is a common task that allows for emitting of an event and a function that can be called in an server side module to emit an event. Time base resuming allows for relative time, specified in seconds from when the state begins, or an absolute end time, specified as a timestamp.
 
 **The schedule task that checks for time based waiting happens once a minute. Granularity less than a minute is treated as a minute and will be resumed at the minute mark with schedule task**
 
 * **Type** - "wait"
 * Comment - Holds a human-readable description of the state
 * **Next** - The name of the next state that is run when the current state finishes.  One of "Next" or "End" is required.
+* Seconds - A time, in seconds, to wait before beginning the state specified in the Next field.
+* Timestamp - A time, in seconds, to wait before beginning the state specified in the Next field.
+* ~~SecondsPath~~ - A time, in seconds, to wait before beginning the state specified in the Next field, specified using a path from the state's input data.
+* ~~TimestampPath~~ - An absolute time to wait until beginning the state specified in the Next field. Timestamps must conform to the RFC3339 profile of ISO 8601, with the further restrictions that an uppercase T must separate the date and time portions, and an uppercase Z must denote that a numeric time zone offset is not present, for example, 2016-08-18T17:33:00Z.
+
+
 
 ```json
 "wait_ten_seconds": {
