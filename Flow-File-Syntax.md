@@ -190,11 +190,10 @@ A Wait state ("Type": "Wait") delays the state machine from continuing. You can 
 * Comment - Holds a human-readable description of the state
 * **Next** - The name of the next state that is run when the current state finishes.  One of "Next" or "End" is required.
 * Seconds - A time, in seconds, to wait before beginning the state specified in the Next field.
-* Timestamp - A time, in seconds, to wait before beginning the state specified in the Next field.
+* Timestamp -  An absolute time to wait until beginning the state specified in the Next field. Timestamps must conform to the RFC3339 profile of ISO 8601, with the further restrictions that an uppercase T must separate the date and time portions, and an uppercase Z must denote that a numeric time zone offset is not present, for example, 2016-08-18T17:33:00Z.
 * ~~SecondsPath~~ - A time, in seconds, to wait before beginning the state specified in the Next field, specified using a path from the state's input data.
-* ~~TimestampPath~~ - An absolute time to wait until beginning the state specified in the Next field. Timestamps must conform to the RFC3339 profile of ISO 8601, with the further restrictions that an uppercase T must separate the date and time portions, and an uppercase Z must denote that a numeric time zone offset is not present, for example, 2016-08-18T17:33:00Z.
-
-
+* ~~TimestampPath~~ - An absolute time to wait until beginning the state specified in the Next field, specified using a path from the state's input data.
+* Event - The event to be listen to in order to resume
 
 ```json
 "wait_ten_seconds": {
@@ -208,6 +207,14 @@ A Wait state ("Type": "Wait") delays the state machine from continuing. You can 
 "wait_until" : {
   "Type": "Wait",
   "Timestamp": "2016-03-14T01:59:00Z",
+  "Next": "NextState"
+}
+```
+
+```json
+"wait_event": {
+  "Type": "Wait",
+  "Event": "eventName:EventID",
   "Next": "NextState"
 }
 ```
