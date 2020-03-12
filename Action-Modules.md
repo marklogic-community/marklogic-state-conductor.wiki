@@ -9,7 +9,7 @@ Custom action modules must export a function named `performAction` with the foll
 
 function performAction(uri, options = {}, context = {}) {
   // TODO implementation
-  return val;
+  return context;
 }
 
 exports.performAction = performAction;
@@ -18,7 +18,7 @@ exports.performAction = performAction;
 * **uri** - (String) the URI of the in-process document
 * **options** - (Object) a JSON object containing values from the "Parameters" field of the current Task state
 * **context** - (Object) the JSON context object of the current Job.  Used to pass data between flow states.
-* return - (Any) the value returned by the `performAction` function will be saved to the current Job's context and passed to any subsequent Task states.
+* return - (Any) the value returned by the `performAction` function will be saved as the current Job's context and passed to any subsequent Task states.  It is recommended to update and return the passed in context object.
 
 # Referencing Custom Action modules
 
