@@ -1,40 +1,42 @@
-State Conductor flows use a "context" to define the set of documents to which they will be automatically applied.  Document's with the `state-conductor-item` collection that are inserted or modified in MarkLogic will be evaluated against each installed Flow file's context(s); for each flow who's context matches a State Conductor Job document will be created.  The Job document will cause the triggering document to be processed by the matching Flow.
+State Conductor flows use a "context" to define the set of documents to which they will be automatically applied. Document's with the `state-conductor-item` collection that are inserted or modified in MarkLogic will be evaluated against each installed Flow file's context(s); for each flow who's context matches a State Conductor Job document will be created. The Job document will cause the triggering document to be processed by the matching Flow.
 
 Supported Context Scopes:
+
 1. [Collection](#collection)
 2. [Directory](#directory)
 3. [Query Based](#query)
+4. [Scheduled](#scheduled)
 
 # Collection Scope <a name="collection"></a>
 
-Matches documents based on MarkLogic collections.  The "value" will be used as a `cts.collectionQuery()`.
+Matches documents based on MarkLogic collections. The "value" will be used as a `cts.collectionQuery()`.
 
 ```json
 {
-    "scope": "collection",
-    "value": "example"
+  "scope": "collection",
+  "value": "example"
 }
 ```
 
 # Directory Scope <a name="directory"></a>
 
-Matches documents based on MarkLogic directory.  The "value" will be used as a `cts.directoryQuery()`.
+Matches documents based on MarkLogic directory. The "value" will be used as a `cts.directoryQuery()`.
 
 ```json
 {
-    "scope": "directory",
-    "value": "/example/"
+  "scope": "directory",
+  "value": "/example/"
 }
 ```
 
 # Query Scope <a name="query"></a>
 
-Matches documents based on a query.  The "value" should string containing a JSON serialized query; it will be deserialized and passed to a `cts.query()`.
+Matches documents based on a query. The "value" should string containing a JSON serialized query; it will be deserialized and passed to a `cts.query()`.
 
 ```json
 {
-    "scope": "query",
-    "value": "{\"andQuery\":{\"queries\":[{\"collectionQuery\":{\"uris\":[\"example\"]}}, {\"elementValueQuery\":{\"element\":[\"name\"], \"text\":[\"Jane Doe\"], \"options\":[\"lang=en\"]}}]}}"
+  "scope": "query",
+  "value": "{\"andQuery\":{\"queries\":[{\"collectionQuery\":{\"uris\":[\"example\"]}}, {\"elementValueQuery\":{\"element\":[\"name\"], \"text\":[\"Jane Doe\"], \"options\":[\"lang=en\"]}}]}}"
 }
 ```
 
@@ -44,9 +46,82 @@ You can use the following QConsole script to generate a serialized JSON string o
 'use strict';
 
 let query = cts.andQuery([
-  cts.collectionQuery("example"),
-  cts.elementValueQuery("name", "Jane Doe")
+  cts.collectionQuery('example'),
+  cts.elementValueQuery('name', 'Jane Doe'),
 ]);
 
 xdmp.toJSON(query).toString();
+```
+
+# Scheduled Scope <a name="scheduled"></a>
+
+Executes a state machine flow based on a scheduled period of time. This is unique as document operations will not trigger this flow. Therefore the jobs created by this flow will not reference a document's uri.
+
+Supported scheduled values include `minutely`, `hourly`, `daily`, `weekly`, `monthly`, and `once`.
+
+example: executes once every five minutes
+
+```json
+{
+  "scope": "scheduled",
+  "value": "minutely",
+  "period": 5
+}
+```
+
+example: executes once every two hours at 30 minutes past the hour
+
+```json
+{
+  "scope": "scheduled",
+  "value": "hourly",
+  "period": 2,
+  "minute": "30"
+}
+```
+
+example: executes once every other day at 10pm
+
+```json
+{
+  "scope": "scheduled",
+  "value": "daily",
+  "period": 2,
+  "startTime": "22:00"
+}
+```
+
+example: executes every week on Mondays, Wednesdays, at Fridays at noon
+
+```json
+{
+  "scope": "scheduled",
+  "value": "weekly",
+  "period": 1,
+  "days": ["monday", "wednesday", "friday"],
+  "startTime": "12:00"
+}
+```
+
+example: executes every other month on the 28th day of the month at 10pm
+
+```json
+{
+  "scope": "scheduled",
+  "value": "monthly",
+  "period": 2,
+  "monthDay": 28,
+  "startTime": "22:00"
+}
+```
+
+example: executes one time only on January 31st 2030 at 2am
+
+```json
+{
+  "scope": "scheduled",
+  "value": "once",
+  "startDate": "01/31/2030",
+  "startTime": "02:00"
+}
 ```
