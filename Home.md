@@ -1,5 +1,6 @@
 To learn more about the MarkLogic State Conductor, choose from one of the links below, or browse the index of Wiki pages on the right:
 
+- [Glossary](https://github.com/aclavio/marklogic-state-conductor/wiki/Glossary)
 - [Drivers](https://github.com/aclavio/marklogic-state-conductor/wiki/Drivers)
 - [Flow File Syntax](https://github.com/aclavio/marklogic-state-conductor/wiki/Flow-File-Syntax)
 - [Flow File Context](https://github.com/aclavio/marklogic-state-conductor/wiki/Flow-File-Context)
