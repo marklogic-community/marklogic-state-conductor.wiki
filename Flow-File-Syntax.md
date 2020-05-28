@@ -199,7 +199,7 @@ A Wait state ("Type": "Wait") delays the state machine from continuing. You can 
 - ~~SecondsPath~~ - A time, in seconds, to wait before beginning the state specified in the Next field, specified using a path from the state's context  data.
 - ~~TimestampPath~~ - An absolute time to wait until beginning the state specified in the Next field, specified using a path from the state's context  data.
 - Event - The event to be listen to in order to resume
-- EventPath - The event to be listen to in order to resume, specified using a path from the state's context data (Added in version 0.5.3)
+- EventPath - The event to be listen to in order to resume, specified using a path from the state's context data (Added in version 0.6.0)
 ```json
 "wait_ten_seconds": {
   "Type": "Wait",
