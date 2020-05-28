@@ -196,10 +196,10 @@ A Wait state ("Type": "Wait") delays the state machine from continuing. You can 
 - **Next** - The name of the next state that is run when the current state finishes. One of "Next" or "End" is required.
 - Seconds - A time, in seconds, to wait before beginning the state specified in the Next field.
 - Timestamp - An absolute time to wait until beginning the state specified in the Next field. Timestamps must conform to the RFC3339 profile of ISO 8601, with the further restrictions that an uppercase T must separate the date and time portions, and an uppercase Z must denote that a numeric time zone offset is not present, for example, 2016-08-18T17:33:00Z.
-- ~~SecondsPath~~ - A time, in seconds, to wait before beginning the state specified in the Next field, specified using a path from the state's input data.
-- ~~TimestampPath~~ - An absolute time to wait until beginning the state specified in the Next field, specified using a path from the state's input data.
+- ~~SecondsPath~~ - A time, in seconds, to wait before beginning the state specified in the Next field, specified using a path from the state's context  data.
+- ~~TimestampPath~~ - An absolute time to wait until beginning the state specified in the Next field, specified using a path from the state's context  data.
 - Event - The event to be listen to in order to resume
-
+- EventPath - The event to be listen to in order to resume, specified using a path from the state's context data (Added in version 0.5.3)
 ```json
 "wait_ten_seconds": {
   "Type": "Wait",
@@ -224,6 +224,13 @@ A Wait state ("Type": "Wait") delays the state machine from continuing. You can 
 }
 ```
 
+```json
+"wait_event": {
+  "Type": "Wait",
+  "EventPath": "$.eventName",
+  "Next": "NextState"
+}
+```
 ## Succeed State <a name="succeed"></a>
 
 The succeed state terminates a state machine successfully. The succeed state is a useful target for choice-state branches that don't do anything except terminate the state machine.
