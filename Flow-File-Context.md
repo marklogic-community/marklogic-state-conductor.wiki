@@ -128,6 +128,7 @@ example: executes one time only on January 31st 2030 at 2am
 ```
 # Event Scope <a name="event"></a>
 _(added in 0.6.0)_
+
 Executes a state machine flow when even the configured event is emitted. This is unique as document operations will not trigger this flow. Therefore the jobs created by this flow will not reference a document's uri.
 
 example: executes when the notification event is emitted
