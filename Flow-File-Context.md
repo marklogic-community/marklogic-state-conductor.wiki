@@ -6,6 +6,7 @@ Supported Context Scopes:
 2. [Directory](#directory)
 3. [Query Based](#query)
 4. [Scheduled](#scheduled)
+4. [Event](#event)
 
 # Collection Scope <a name="collection"></a>
 
@@ -123,5 +124,17 @@ example: executes one time only on January 31st 2030 at 2am
   "value": "once",
   "startDate": "01/31/2030",
   "startTime": "02:00"
+}
+```
+# Event Scope <a name="event"></a>
+_(added in 0.6.0)_
+Executes a state machine flow when even the configured event is emitted. This is unique as document operations will not trigger this flow. Therefore the jobs created by this flow will not reference a document's uri.
+
+example: executes when the notification event is emitted
+
+```json
+{
+  "scope": "event",
+  "value": "notification",
 }
 ```
