@@ -10,7 +10,7 @@ here is an example of changing the stateConductorContext in a Data hub framework
   function main(content, options) {
     //changes the stateConductorContext
     options.stateConductorContext.hasChanged = true;
-
+    
    return content
   }
 </code>
