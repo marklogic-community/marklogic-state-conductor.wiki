@@ -7,11 +7,10 @@ The State conductor has two tasks for the Data hub framework that include the St
 here is an example of changing the stateConductorContext in a Data hub framework custom Step
 
 <code>
-function main(content, options) {
+  function main(content, options) {
+    //changes the stateConductorContext
+    options.stateConductorContext.hasChanged = true;
 
-//changes the stateConductorContext
-options.stateConductorContext.hasChanged = true;
-
-return content
-}
+   return content
+  }
 </code>
