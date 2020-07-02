@@ -2,7 +2,6 @@ This page shows the features of Amazon States Language that the State conductor 
 
 Page Sections:
 * [State Machine Definition](#definition)
-* [mlDomain](#mldomain)
 * [Task](#task)
 * [Pass](#pass)
 * [Succeed](#succeed)
@@ -22,20 +21,9 @@ A string that must exactly match (is case sensitive) the name of one of the stat
 ~~The maximum number of seconds an execution of the state machine can run. If it runs longer than the specified time, the execution fails with a States.Timeout Error Name.~~
 ## Version
 The version of the Amazon States Language used in the state machine (default is "1.0").	_State Conductor doesn't do anything with this field_
-## mlDomain
-Object which defines the MarkLogic scope(s) for which documents this state machine should process _Non-standard ML Specific field_
 ## States
 object containing a comma-delimited set of states	
-				
-# mlDomain <a name="mlDomain"></a>		
-_Non-standard ML Specific Section_			
-## context	
-an array of scope rules to define documents this state machine should apply be applied to	
-## context[].scope
-the scope of the corresponding value field	one of "collection", "directory", or "query"
-## context[].value
-the value of the collection, directory, or serialized cts-query to match against documents	query should be a ## ## serialized json cts query
-				
+							
 # State (Type="Task") <a name="task"></a>				
 ## Type	
 the state's type
@@ -63,7 +51,9 @@ An array of objects, called Retriers, that define a retry policy if the state en
 ## Catch
 An array of objects, called Catchers, that define a fallback state. This state is executed if the state encounters runtime errors and its retry policy is exhausted or isn't defined. For more information, see Fallback States
 ## ~~TimeoutSeconds~~
-~~If the task runs longer than the specified seconds, this state fails with a States.Timeout error name. Must be a positive, non-zero integer. If not provided, the default value is 99999999. The count begins after the task has been started, for example, when ActivityStarted or LambdaFunctionStarted are logged in the Execution event history.~~	
+_This feature is not yet supported it is in the backlog as an item to support. If you want this feature please comment on the [issue](https://github.com/aclavio/marklogic-state-conductor/issues/101)._
+~~If the task runs longer than the specified seconds, this state fails with a States.Timeout error name. Must be a positive, non-zero integer. If not provided, the default value is 99999999. The count begins after the task has been started, for example, when ActivityStarted or LambdaFunctionStarted are logged in the Execution event history.~~ 
+	
 ## ~~HeartbeatSeconds~~
 ~~If more time than the specified seconds elapses between heartbeats from the task, this state fails with a States.Timeout error name. Must be a positive, non-zero integer less than the number of seconds specified in the TimeoutSeconds field. If not provided, the default value is 99999999. For Activities, the count begins when GetActivityTask receives a token and ActivityStarted is logged in the Execution event history.~~	
 				
