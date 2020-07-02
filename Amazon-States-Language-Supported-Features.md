@@ -172,7 +172,8 @@ An absolute time to wait until beginning the state specified in the Next field
 ## ~~Catch~~
 ~~An array of objects, called Catchers, that define a fallback state. This state is executed if the state encounters runtime errors and its retry policy is exhausted or isn't defined. For more information, see Fallback States~~
 				
-# ~~State (Type="Map") NOT SUPPORTED~~	<a name="map"></a>			
+# ~~State (Type="Map") NOT SUPPORTED~~	<a name="map"></a>
+This feature is not yet supported it is in the backlog as an item to support. If you want this feature please comment on the issue,  [https://github.com/aclavio/marklogic-state-conductor/issues/89](https://github.com/aclavio/marklogic-state-conductor/issues/89).			
 ## ~~Type~~
 ~~The state's type	Task~~
 ## ~~Comment~~
