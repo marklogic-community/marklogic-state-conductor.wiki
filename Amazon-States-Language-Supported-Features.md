@@ -1,7 +1,7 @@
 This page shows the features of Amazon States Language that the State conductor supports. If the feature is listed its supported if its crossed out its not supported. 
 
 Page Sections:
-* [State Machine Definition]
+* [State Machine Definition](#definition)
 * [mlDomain](#mldomain)
 * [Task](#task)
 * [Pass](#pass)
