@@ -51,7 +51,7 @@ An array of objects, called Retriers, that define a retry policy if the state en
 ## Catch
 An array of objects, called Catchers, that define a fallback state. This state is executed if the state encounters runtime errors and its retry policy is exhausted or isn't defined. For more information, see Fallback States
 ## ~~TimeoutSeconds~~
-_This feature is not yet supported it is in the backlog as an item to support. If you want this feature please comment on the [issue](https://github.com/aclavio/marklogic-state-conductor/issues/101)._
+This feature is not yet supported it is in the backlog as an item to support. If you want this feature please comment on the [issue](https://github.com/aclavio/marklogic-state-conductor/issues/101).
 
 
 ~~If the task runs longer than the specified seconds, this state fails with a States.Timeout error name. Must be a positive, non-zero integer. If not provided, the default value is 99999999. The count begins after the task has been started, for example, when ActivityStarted or LambdaFunctionStarted are logged in the Execution event history.~~ 
