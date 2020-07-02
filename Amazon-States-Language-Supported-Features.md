@@ -1,3 +1,5 @@
+This page shows the features of Amazon States Language that the State conductor supports. If the feature is listed its supported if its crossed out its not supported. 
+
 # State Machine Definition (Top Level Fields)				
 ## Comment	
 A human-readable description of the state machine.	
