@@ -150,7 +150,8 @@ A time, in seconds, to wait before beginning the state specified in the Next f
 ## TimestampPath
 An absolute time to wait until beginning the state specified in the Next field, specified using a path from the state's input data.	one of Seconds, Timestamp, SecondsPath, TimestampPath required.
 				
-# ~~State (Type="Parallel") NOT SUPPORTED~~ <a name="parallel"></a>				
+# ~~State (Type="Parallel") NOT SUPPORTED~~ <a name="parallel"></a>
+This feature is not yet supported it is in the backlog as an item to support. If you want this feature please comment on the [issue](https://github.com/aclavio/marklogic-state-conductor/issues/90).			
 ## ~~Type~~
 ~~The state's type~~
 ## ~~Comment~~
@@ -173,7 +174,7 @@ An absolute time to wait until beginning the state specified in the Next field
 ~~An array of objects, called Catchers, that define a fallback state. This state is executed if the state encounters runtime errors and its retry policy is exhausted or isn't defined. For more information, see Fallback States~~
 				
 # ~~State (Type="Map") NOT SUPPORTED~~	<a name="map"></a>
-This feature is not yet supported it is in the backlog as an item to support. If you want this feature please comment on the issue,  [https://github.com/aclavio/marklogic-state-conductor/issues/89](https://github.com/aclavio/marklogic-state-conductor/issues/89).			
+This feature is not yet supported it is in the backlog as an item to support. If you want this feature please comment on the [issue](https://github.com/aclavio/marklogic-state-conductor/issues/89).			
 ## ~~Type~~
 ~~The state's type	Task~~
 ## ~~Comment~~
