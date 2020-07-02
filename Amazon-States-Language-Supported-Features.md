@@ -5,7 +5,9 @@ A human-readable description of the state machine.
 A string that must exactly match (is case sensitive) the name of one of the state objects.	
 ## ~~TimeoutSeconds~~	
 ~~The maximum number of seconds an execution of the state machine can run. If it runs longer than the specified time, the execution fails with a States.Timeout Error Name.~~
-Version	yes	no	The version of the Amazon States Language used in the state machine (default is "1.0").	State Conductor doesn't do anything with this field
+## Version
+The version of the Amazon States Language used in the state machine (default is "1.0").	
+State Conductor doesn't do anything with this field
 ## mlDomain
 marklogic	yes	Object which defines the MarkLogic scope(s) for which documents this state machine should process	Non-standard ML Specific field
 ## States
