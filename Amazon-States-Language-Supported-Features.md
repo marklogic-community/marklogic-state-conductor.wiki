@@ -11,7 +11,7 @@ Page Sections:
 * [Wait](#wait)
 * ~~[Parallel](#parallel)~~ 
 * ~~[Map](#map)~~ 
-* [Error Handling](#Error) 
+* [Error Handling](#error) 
 
 # State Machine Definition (Top Level Fields) <a name="definition"></a>				
 ## Comment	
@@ -27,7 +27,7 @@ Object which defines the MarkLogic scope(s) for which documents this state machi
 ## States
 object containing a comma-delimited set of states	
 				
-# mlDomain	
+# mlDomain <a name="mlDomain"></a>		
 _Non-standard ML Specific Section_			
 ## context	
 an array of scope rules to define documents this state machine should apply be applied to	
@@ -36,7 +36,7 @@ the scope of the corresponding value field	one of "collection", "directory", or 
 ## context[].value
 the value of the collection, directory, or serialized cts-query to match against documents	query should be a ## ## serialized json cts query
 				
-# State (Type="Task")				
+# State (Type="Task") <a name="task"></a>				
 ## Type	
 the state's type
 ## Comment
@@ -57,7 +57,7 @@ _In ML, this should be the path to a module to be invoked_
 ## Parameters
 Used to pass information to the API actions of connected resources. The parameters can use a mix of static JSON and JsonPath. For more information, see Pass Parameters to a Service API	
 ## ~~ResultPath~~
-	~~Specifies where (in the input) to place the results of executing the task that's specified in Resource. The input is then filtered as specified by the OutputPath field (if present) before being used as the state's output. For more information, see path.~~	
+~~Specifies where (in the input) to place the results of executing the task that's specified in Resource. The input is then filtered as specified by the OutputPath field (if present) before being used as the state's output. For more information, see path.~~	
 ## Retry
 An array of objects, called Retriers, that define a retry policy if the state encounters runtime errors. For more information, see Examples Using Retry and Using Catch
 ## Catch
@@ -67,7 +67,7 @@ An array of objects, called Catchers, that define a fallback state. This state i
 ## ~~HeartbeatSeconds~~
 ~~If more time than the specified seconds elapses between heartbeats from the task, this state fails with a States.Timeout error name. Must be a positive, non-zero integer less than the number of seconds specified in the TimeoutSeconds field. If not provided, the default value is 99999999. For Activities, the count begins when GetActivityTask receives a token and ActivityStarted is logged in the Execution event history.~~	
 				
-# State (Type="Pass")				
+# State (Type="Pass") <a name="pass"></a>					
 ## Type	
 The state's type
 ## Comment
@@ -86,13 +86,13 @@ Treated as the output of a virtual task to be passed to the next state, and filt
 ## Parameters	
 Create a collection of key-value pairs that will be passed as input. Values can be static, or selected from the input with a path. For more information, see InputPath and Parameters.	
 				
-# State (Type="Succeed")				
+# State (Type="Succeed") <a name="succeed"></a>				
 ## Type	
 The state's type
 ## Comment	
 Holds a human-readable description of the state	
 				
-# State (Type="Fail")				
+# State (Type="Fail") <a name="fail"></a>			
 ## Type
 The state's type
 ## Comment
@@ -102,7 +102,7 @@ Holds a human-readable description of the state
 ## ~~Error~~
 ~~Provides an error name that can be used for error handling (Retry/Catch), operational, or diagnostic purposes.~~	
 				
-# State (Type="Choice")				
+# State (Type="Choice") <a name="choice"></a>				
 ## Type
 The state's type
 ## Comment
@@ -124,12 +124,11 @@ A Non-Standard ML specific field that defines the ML module which should be invo
 ## Choices[].Next
 The state to transition to should this choice match	
 ## Choices[].****
-No other choice rule fields are currently supported
-				
+No other choice rule fields are currently supported			
 ## Default
 The name of the state to transition to if none of the transitions in Choices is taken.	
 				
-# State (Type="Wait")				
+# State (Type="Wait") <a name="wait"></a>			
 ## Type	
 the state's type
 ## Comment
@@ -151,7 +150,7 @@ A time, in seconds, to wait before beginning the state specified in the Next f
 ## TimestampPath
 An absolute time to wait until beginning the state specified in the Next field, specified using a path from the state's input data.	one of Seconds, Timestamp, SecondsPath, TimestampPath required.
 				
-# ~~State (Type="Parallel") NOT SUPPORTED~~				
+# ~~State (Type="Parallel") NOT SUPPORTED~~ <a name="parallel"></a>				
 ## ~~Type~~
 ~~The state's type~~
 ## ~~Comment~~
@@ -173,7 +172,7 @@ An absolute time to wait until beginning the state specified in the Next field
 ## ~~Catch~~
 ~~An array of objects, called Catchers, that define a fallback state. This state is executed if the state encounters runtime errors and its retry policy is exhausted or isn't defined. For more information, see Fallback States~~
 				
-# ~~State (Type="Map") NOT SUPPORTED~~				
+# ~~State (Type="Map") NOT SUPPORTED~~	<a name="map"></a>			
 ## ~~Type~~
 ~~The state's type	Task~~
 ## ~~Comment~~
@@ -199,7 +198,7 @@ An absolute time to wait until beginning the state specified in the Next field
 ## ~~Catch~~
 ~~An array of objects, called Catchers, that define a fallback state. This state is executed if the state encounters runtime errors and its retry policy is exhausted or isn't defined. For more information, see Fallback States~~	
 				
-# Error Handling				
+# Error Handling <a name="error"></a>				
 ## States.ALL
 A wildcard that matches any known error name
 ## ~~States.Timeout~~
