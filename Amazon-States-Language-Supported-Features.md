@@ -10,7 +10,7 @@ Page Sections:
 * [Choice](#choice)
 * [Wait](#wait)
 * ~~[Parallel](#parallel)~~ 
-* ~~[map](#map)~~ 
+* ~~[Map](#map)~~ 
 * [Error Handling](#Error) 
 
 # State Machine Definition (Top Level Fields)				
