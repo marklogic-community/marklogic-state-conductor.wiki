@@ -86,7 +86,7 @@ A task state performs a unit of work by executing code identified by the state's
 - InputPath - A path that selects a portion of the state's input to be passed to the state's task for processing. If omitted, it has the value of "\$" which designates the entire input.
 - OutputPath - A path that selects a portion of the state's input to be passed to the state's output. If omitted, it has the value "\$" which designates the entire input.
 - ~~ResultPath~~ - Specifies where (in the input) to place the results of executing the task that's specified in Resource. The input is then filtered as specified by the OutputPath field (if present) before being used as the state's output.
-- ~~Retry~~ - An array of objects, called Retriers, that define a retry policy if the state encounters runtime errors.
+- Retry - An array of objects, called Retriers, that define a retry policy if the state encounters runtime errors.
 - ~~TimeoutSeconds~~ - If the task runs longer than the specified seconds, this state fails with a States.Timeout error name. Must be a positive, non-zero integer. If not provided, the default value is 99999999.
 - ~~HeartbeatSeconds~~ - If more time than the specified seconds elapses between heartbeats from the task, this state fails with a States.Timeout error name. Must be a positive, non-zero integer less than the number of seconds specified in the TimeoutSeconds field. If not provided, the default value is 99999999.
 
@@ -119,6 +119,7 @@ A choice state adds branching logic to a state machine. A choice state must have
 - **Type** - "Choice"
 - Comment - Holds a human-readable description of the state
 - Default - The name of the state to transition to if none of the transitions in Choices is taken.
+- Retry - An array of objects, called Retriers, that define a retry policy if the state encounters runtime errors.
 - **Choices** - An array of Choice Rules that determines which state the state machine transitions to next.
   - **Resource** - A URI referencing a MarkLogic SJS module that idenfies the specific [Condition Module](https://github.com/aclavio/marklogic-state-conductor/wiki/Condition-Modules) to execute.
   - **Next** - The state to transition to should this choice match.
