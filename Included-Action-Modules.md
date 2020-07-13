@@ -106,7 +106,7 @@ Parameters:
 }
 ```
 
-## Create a document envelop <a name="run-dhf5-make-envelope"><a>
+## Create a document envelope <a name="run-dhf5-make-envelope"><a>
 `/state-conductor/actions/common/dhf/dhf5MakeEnvelopeStep.sjs`
 
 Executes the Data Hub Framework 5 "Make Envelope" function on the in-process document.
