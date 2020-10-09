@@ -9,6 +9,7 @@ A driver will typically run indefinitely until manually terminated. This allows 
 - [Data Services](#data-services)
 
 ## CPF <a name="cpf"></a>
+_DEPRECATED_
 
 Utilizes MarkLogic's [Content Processing Framework](https://docs.marklogic.com/guide/cpf). Provides the benifit of encapsulating the State Conductor framework entirely within MarkLogic - no outside processes required.
 
