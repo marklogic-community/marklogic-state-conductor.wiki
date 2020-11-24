@@ -4,21 +4,21 @@ MarkLogic State Conductor Glossary of Terms
 
 The MarkLogic content document which is being processed by one or more state-machines.
 
-# Flow File <a name="flow"></a>
+# State Machine <a name="state-machine"></a>
 
 The State Machine definition. Written in [ASL](#asl) syntax. Stored in the application's content database.
 
-# Job Document <a name="job"></a>
+# Execution Document <a name="execution"></a>
 
-The tracking document which the State Conductor uses to move a document through a state-machine. Stores context and provenance information relevant to the state-machine. These documents are stored by default in the "state-conductor-jobs" database. Each [Target Document](#target) will have a corresponding Job Document for each state-machine it has been processed by.
+The tracking document which the State Conductor uses to move a document through a state-machine. Stores context and provenance information relevant to the state-machine. These documents are stored by default in the "state-conductor-executions" database. Each [Target Document](#target) will have a corresponding Execution Document for each state-machine it has been processed by.
 
 # Driver <a name="driver"></a>
 
-The process which fetches and executes the state-machine processing of [Job Documents](#job). This process can be internal or external to MarkLogic. A driver will typically run continuously, processing new jobs as they are created.
+The process which fetches and executes the state-machine processing of [Execution Documents](#execution). This process can be internal or external to MarkLogic. A driver will typically run continuously, processing new executions as they are created.
 
 # State <a name="state"></a>
 
-An individual processing step within a state-machine as defined by the [Flow File](#flow).
+An individual processing step within a state-machine as defined by the [State Machine Definition](#state-machine).
 
 # Amazon States Language (ASL) <a name="asl"></a>
 

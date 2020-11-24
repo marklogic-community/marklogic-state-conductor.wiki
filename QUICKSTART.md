@@ -17,14 +17,14 @@ maven {
 Add the mlBundle as a `dependency`
 
 ```
-mlBundle "com.marklogic:marklogic-state-conductor:0.7.0"
+mlBundle "com.marklogic:marklogic-state-conductor:0.8.0"
 ```
 
-## Create State Conductor flow definitions
+## Create State Machine definitions
 
 Next you must define one or more state machine's to process your data. By default, state machines are loaded into you project's content database under a folder named `state-conductor-flows`. Within your project's `src/main` directory, create a `ml-data` directory if one does not already exist. Then within that folder, create a `state-conductor-flows` sub-directory; This is where you should place any state machines you create. Utilizing this folder will also ensure state machine definitions will be deployed with the correct collections and permissions.
 
-Create one or more state machines using the supported [syntax](https://github.com/aclavio/marklogic-state-conductor/wiki/Flow-File-Syntax). Your state machine definitions should be saved using a `.asl.json` extension. Your state machines's states can be composed using the [built-in action modules](https://github.com/aclavio/marklogic-state-conductor/wiki/Included-Action-Modules), and/or custom action and condition modules. See the `state-conductor-examples` project for [examples](https://github.com/aclavio/marklogic-state-conductor/tree/develop/state-conductor-example/src/main/ml-data/state-conductor-flow).
+Create one or more state machines using the supported [syntax](https://github.com/aclavio/marklogic-state-conductor/wiki/State-Machine-Definition-Syntax). Your state machine definitions should be saved using a `.asl.json` extension. Your state machines's states can be composed using the [built-in action modules](https://github.com/aclavio/marklogic-state-conductor/wiki/Included-Action-Modules), and/or custom action and condition modules. See the `state-conductor-examples` project for [examples](https://github.com/aclavio/marklogic-state-conductor/tree/develop/state-conductor-example/src/main/ml-data/state-conductor-flow).
 
 ## Create Action Modules
 
@@ -62,7 +62,7 @@ To just deploy state machine definitions:
 
 The _State Conductor_ uses a "driver" application to coordinate the flow of data through the installed state machines. We recommend utilizing the [Data Services Driver](https://github.com/aclavio/marklogic-state-conductor/tree/master/state-conductor-dataservices) for ease of use.
 
-[Download](https://github.com/aclavio/marklogic-state-conductor/releases) the driver's jar file from the release page, and save it to a local directory. Create a configuration file in that directory named `driver.properties` with the following properties:
+[Download](https://github.com/aclavio/marklogic-state-conductor/releases) the driver's jar file from the release page, and save it to a local directory. Create a configuration file in that directory named `application.properties` with the following properties:
 
 ```
 mlHost=localhost
@@ -76,7 +76,7 @@ Adjust for your environment as needed. The hostname and port should be that of y
 Start the driver:
 
 ```
-java -jar state-conductor-dataservices-0.7.0.jar --config driver.properties
+java -jar state-conductor-dataservices-0.8.0.jar --config application.properties
 ```
 
 ## Add Data

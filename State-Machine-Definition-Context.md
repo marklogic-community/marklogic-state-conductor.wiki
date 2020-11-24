@@ -1,4 +1,4 @@
-State Conductor flows use a "context" to define the set of documents to which they will be automatically applied. Document's with the `state-conductor-item` collection that are inserted or modified in MarkLogic will be evaluated against each installed Flow file's context(s); for each flow who's context matches a State Conductor Job document will be created. The Job document will cause the triggering document to be processed by the matching Flow.
+State Conductor state machine definitions use a "context" to define the set of documents to which they will be automatically applied. Document's with the `state-conductor-item` collection that are inserted or modified in MarkLogic will be evaluated against each installed State Machine definition's context(s); for each State Machine who's context matches a State Conductor Execution document will be created. The Execution document will cause the triggering document to be processed by the matching State Machine.
 
 Supported Context Scopes:
 
@@ -6,7 +6,7 @@ Supported Context Scopes:
 2. [Directory](#directory)
 3. [Query Based](#query)
 4. [Scheduled](#scheduled)
-4. [Event](#event)
+5. [Event](#event)
 
 # Collection Scope <a name="collection"></a>
 
@@ -56,7 +56,7 @@ xdmp.toJSON(query).toString();
 
 # Scheduled Scope <a name="scheduled"></a>
 
-Executes a state machine flow based on a scheduled period of time. This is unique as document operations will not trigger this flow. Therefore the jobs created by this flow will not reference a document's uri.
+Executes a state machine based on a scheduled period of time. This is unique as document operations will not trigger this state machine. Therefore the executions created by this state machine will not reference a document's uri.
 
 Supported scheduled values include `minutely`, `hourly`, `daily`, `weekly`, `monthly`, and `once`.
 
@@ -126,16 +126,18 @@ example: executes one time only on January 31st 2030 at 2am
   "startTime": "02:00"
 }
 ```
+
 # Event Scope <a name="event"></a>
+
 _(added in 0.6.0)_
 
-Executes a state machine flow when even the configured event is emitted. This is unique as document operations will not trigger this flow. Therefore the jobs created by this flow will not reference a document's uri.
+Executes a state machine when even the configured event is emitted. This is unique as document operations will not trigger this state machine. Therefore the executions created by this state machine will not reference a document's uri.
 
 example: executes when the notification event is emitted
 
 ```json
 {
   "scope": "event",
-  "value": "notification",
+  "value": "notification"
 }
 ```
