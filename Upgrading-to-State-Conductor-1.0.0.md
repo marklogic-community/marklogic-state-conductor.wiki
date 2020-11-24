@@ -127,11 +127,12 @@ Error occurred while sending POST request to /manage/v3; logging request body to
 }
 
 ## Query to run before deploying to remove old roles
-// removed all state condcutor roles
+// removed all state conductor roles
 
 
 run this query
 
+```
 'use strict';
 // execute this against the security database
 declareUpdate();
@@ -164,6 +165,7 @@ xdmp.privileges().toArray().map(function(item){
 })
 
 }
+```
 
 ## Things you should do to clean up
 * remove old jobs database (its been moved to executions)
