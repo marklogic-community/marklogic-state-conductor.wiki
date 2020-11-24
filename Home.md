@@ -5,7 +5,7 @@ To learn more about the MarkLogic State Conductor, choose from one of the links 
 - [Amazon States Language support](https://github.com/aclavio/marklogic-state-conductor/wiki/Amazon-States-Language-Supported-Features)
 - [Drivers](https://github.com/aclavio/marklogic-state-conductor/wiki/Drivers)
 - [State Machine Definition Syntax](https://github.com/aclavio/marklogic-state-conductor/wiki/State-Machine-Definition-Syntax)
-- [Flow File Context](https://github.com/aclavio/marklogic-state-conductor/wiki/Flow-File-Context)
+- [State Machine Definition Context](https://github.com/aclavio/marklogic-state-conductor/wiki/State-Machine-Definition-Context)
 - [Included Action Modules](https://github.com/aclavio/marklogic-state-conductor/wiki/Included-Action-Modules)
 - [Writing Action Modules](https://github.com/aclavio/marklogic-state-conductor/wiki/Action-Modules)
 - [Writing Condition Modules](https://github.com/aclavio/marklogic-state-conductor/wiki/Condition-Modules)
