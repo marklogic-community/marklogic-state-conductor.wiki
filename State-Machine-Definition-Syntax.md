@@ -120,6 +120,7 @@ A choice state adds branching logic to a state machine. A choice state must have
 - Comment - Holds a human-readable description of the state
 - Default - The name of the state to transition to if none of the transitions in Choices is taken.
 - Retry - An array of objects, called Retriers, that define a retry policy if the state encounters runtime errors.
+- TimeoutSeconds - If the task runs longer than the specified seconds, this state fails with a States.Timeout error name. Must be a positive, non-zero integer. If not provided it uses the app servers time out. If timeout give is greater than the app servers max time out then the max time out is used.
 - **Choices** - An array of Choice Rules that determines which state the state machine transitions to next.
   - **Resource** - A URI referencing a MarkLogic SJS module that idenfies the specific [Condition Module](https://github.com/aclavio/marklogic-state-conductor/wiki/Condition-Modules) to execute.
   - **Next** - The state to transition to should this choice match.
