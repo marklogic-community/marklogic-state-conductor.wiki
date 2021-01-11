@@ -1,6 +1,7 @@
 The update from State conductor 0.x.x to 1.0.0 is a major change because the code, files and vernacular has been changed to align more fulling to amazon state language. Here is a list of the changes that are needed in order to upgrade to 1.0.0
 
 * [Change the mlBundle to 1.0.0 in the dependencies section of the build.gradle file](mlBundle)
+* [Update 0.x.x flow files to state machine files](flowFiles)
 * [Query to run before deploying to remove old roles](oldRoles)
 
 
@@ -10,6 +11,9 @@ dependencies {
   mlBundle "com.marklogic:marklogic-state-conductor:1.0.0"
 }
 ```
+
+## Update 0.x.x flow files to state machine files]<a name="flowFiles"></a>	
+In effort to align with amazon state language the flow files where changed to state machine files. There location has changes as well as their name and some of the schema/properties. see [State Machine Definition Syntax](https://github.com/aclavio/marklogic-state-conductor/wiki/State-Machine-Definition-Syntax) for more information.
 
 ## Query to run before deploying, to remove old roles <a name="oldRoles"></a>
 
@@ -59,8 +63,6 @@ Logging HTTP response body to assist with debugging: {"errorResponse":{"statusCo
 or 
 
 Error occurred while sending POST request to /manage/v3; logging request body to assist with debugging: [...]
-
-
 
 ## Things you should do to clean up
 * remove old jobs database (its been moved to executions)
