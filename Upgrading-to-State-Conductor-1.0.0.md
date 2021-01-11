@@ -3,6 +3,7 @@ The update from State conductor 0.x.x to 1.0.0 is a major change because the cod
 * [Change the mlBundle to 1.0.0 in the dependencies section of the build.gradle file](mlBundle)
 * [Update 0.x.x flow files to state machine files](flowFiles)
 * [Query to run before deploying to remove old roles](oldRoles)
+* [Clean up](cleanUp)
 
 
 ## Change the mlBundle to 1.0.0 in the dependencies section of the build.gradle file <a name="mlBundle"></a>	
@@ -54,6 +55,10 @@ xdmp.privileges().toArray().map(function(item){
 }
 ```
 
+## Clean up<a name="cleanUp"></a>
+* remove old jobs database (its been moved to executions)
+* remove old flow files
+
 ##Errors that could happen when upgrading to 1.0.0 
 If you get an error like this the ones below then make sure that you have removed the roles with the (query)[(oldRoles). This has to be done on each environment.  
 
@@ -63,7 +68,3 @@ Logging HTTP response body to assist with debugging: {"errorResponse":{"statusCo
 or 
 
 Error occurred while sending POST request to /manage/v3; logging request body to assist with debugging: [...]
-
-## Things you should do to clean up
-* remove old jobs database (its been moved to executions)
-* remove old flow files
