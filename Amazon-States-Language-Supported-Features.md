@@ -50,11 +50,8 @@ Used to pass information to the API actions of connected resources. The paramete
 An array of objects, called Retriers, that define a retry policy if the state encounters runtime errors. For more information, see Examples Using Retry and Using Catch
 ## Catch
 An array of objects, called Catchers, that define a fallback state. This state is executed if the state encounters runtime errors and its retry policy is exhausted or isn't defined. For more information, see Fallback States
-## ~~TimeoutSeconds~~
-This feature is not yet supported it is in the backlog as an item to support. If you want this feature please comment on the [issue](https://github.com/aclavio/marklogic-state-conductor/issues/101).
-
-
-~~If the task runs longer than the specified seconds, this state fails with a States.Timeout error name. Must be a positive, non-zero integer. If not provided, the default value is 99999999. The count begins after the task has been started, for example, when ActivityStarted or LambdaFunctionStarted are logged in the Execution event history.~~ 
+## TimeoutSeconds
+If the task runs longer than the specified seconds, this state fails.  Must be a positive, non-zero integer. If not provided, the app servers default time out is used. If the time out is larger than the app servers max time out then the max time out value is used. 
 	
 ## ~~HeartbeatSeconds~~
 ~~If more time than the specified seconds elapses between heartbeats from the task, this state fails with a States.Timeout error name. Must be a positive, non-zero integer less than the number of seconds specified in the TimeoutSeconds field. If not provided, the default value is 99999999. For Activities, the count begins when GetActivityTask receives a token and ActivityStarted is logged in the Execution event history.~~	
