@@ -1,7 +1,7 @@
 The update from State conductor 0.x.x to 1.0.0 is a major change because the code, files and vernacular has been changed to align more fulling to amazon state language. Here is a list of the changes that are needed in order to upgrade to 1.0.0
 
 * [Change the mlBundle to 1.0.0 in the dependencies section of the build.gradle file](#mlBundle)
-* [Update 0.x.x flow files to state machine files](#flowFiles)
+* [Update 0.x.x flow documents to state machine documents](#flowDocuments)
 * [Query to run before deploying to remove old roles](#oldRoles)
 * [Clean up](#cleanUp)
 
@@ -13,8 +13,8 @@ dependencies {
 }
 ```
 
-## Update 0.x.x flow files to state machine files<a name="flowFiles"></a>	
-In effort to align with amazon state language the flow files where changed to state machine files. There location has changes as well as their name and some of the schema/properties. see [State Machine Definition Syntax](https://github.com/aclavio/marklogic-state-conductor/wiki/State-Machine-Definition-Syntax) for more information.
+## Update 0.x.x flow documents to state machine documents <a name="flowDocuments "></a>	
+In effort to align with amazon state language the flow documents where changed to state machine documents. There location has changes as well as their name and some of the schema/properties. see [State Machine Definition Syntax](https://github.com/aclavio/marklogic-state-conductor/wiki/State-Machine-Definition-Syntax) for more information.
 
 ## Query to run before deploying, to remove old roles<a name="oldRoles"></a>
 
@@ -56,8 +56,10 @@ xdmp.privileges().toArray().map(function(item){
 ```
 
 ## Clean up<a name="cleanUp"></a>
-* remove old jobs database (its been moved to executions)
-* remove old flow files
+The upgrade is designed to be non-destructive, besides the query to remove roles. This means there there is some clean up that you can choose to do. 
+
+* remove old State Conductor jobs database. There is a new database called State Conductor executions.
+* remove old State Conductor flow documents. In one of the Steps above you would have created new state machine documents, since these are new documents they would not remove the old documents in the content database.
 
 ## Errors that could happen when upgrading to 1.0.0 
 If you get an error like this the ones below then make sure that you have removed the roles with the (query)[(oldRoles). This has to be done on each environment.  
