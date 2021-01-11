@@ -4,11 +4,11 @@ The update from State conductor 0.x.x to 1.0.0 is a major change because the cod
 
 
 ## Change the mlBundle to 1.0.0 in the dependencies section of the build.gradle file <a name="mlBundle"></a>	
-`dependencies {
-
+```groovy
+dependencies {
   mlBundle "com.marklogic:marklogic-state-conductor:1.0.0"
 }
-`
+```
 
 ## errors that happen when going to 1.0.0 
 
