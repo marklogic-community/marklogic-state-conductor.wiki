@@ -54,7 +54,7 @@ xdmp.privileges().toArray().map(function(item){
 }
 ```
 
-## errors that happen when going to 1.0.0 
+##Errors that could happen when upgrading to 1.0.0 
 If you get an error like this the ones below then make sure that you have removed the roles with the (query)[(oldRoles). This has to be done on each environment.  
 
 > Task :state-conductor-dhf5-example:mlDeployApp FAILED
@@ -66,5 +66,4 @@ Error occurred while sending POST request to /manage/v3; logging request body to
 
 ## Things you should do to clean up
 * remove old jobs database (its been moved to executions)
-* Change flow files to fit State machine
-* Use 1.0.0 version of the State Conductor Driver
+* remove old flow files
