@@ -87,7 +87,7 @@ A task state performs a unit of work by executing code identified by the state's
 - OutputPath - A path that selects a portion of the state's input to be passed to the state's output. If omitted, it has the value "\$" which designates the entire input.
 - ~~ResultPath~~ - Specifies where (in the input) to place the results of executing the task that's specified in Resource. The input is then filtered as specified by the OutputPath field (if present) before being used as the state's output.
 - Retry - An array of objects, called Retriers, that define a retry policy if the state encounters runtime errors.
-- ~~TimeoutSeconds~~ - If the task runs longer than the specified seconds, this state fails with a States.Timeout error name. Must be a positive, non-zero integer. If not provided, the default value is 99999999.
+- TimeoutSeconds - If the task runs longer than the specified seconds, this state fails with a States.Timeout error name. Must be a positive, non-zero integer. If not provided it uses the app servers time out. If timeout give is greater than the app servers max time out then the max time out is used.
 - ~~HeartbeatSeconds~~ - If more time than the specified seconds elapses between heartbeats from the task, this state fails with a States.Timeout error name. Must be a positive, non-zero integer less than the number of seconds specified in the TimeoutSeconds field. If not provided, the default value is 99999999.
 
 ```json
