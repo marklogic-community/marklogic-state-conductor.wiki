@@ -1,9 +1,9 @@
 The update from State conductor 0.x.x to 1.0.0 is a major change because the code, files and vernacular has been changed to align more fulling to amazon state language. Here is a list of the changes that are needed in order to upgrade to 1.0.0
 
-1. Change the mlBundle to 1.0.0 in the dependencies section of the build.gradle file
+* [Change the mlBundle to 1.0.0 in the dependencies section of the build.gradle file](mlBundle)
 
 
-## Change the mlBundle to 1.0.0 in the dependencies section of the build.gradle file
+## Change the mlBundle to 1.0.0 in the dependencies section of the build.gradle file <a name="mlBundle"></a>	
 `dependencies {
   mlBundle "com.marklogic:marklogic-state-conductor:1.0.0"
 }`
