@@ -12,10 +12,10 @@ dependencies {
 }
 ```
 
-## Update 0.x.x flow files to state machine files]<a name="flowFiles"></a>	
+## Update 0.x.x flow files to state machine files<a name="flowFiles"></a>	
 In effort to align with amazon state language the flow files where changed to state machine files. There location has changes as well as their name and some of the schema/properties. see [State Machine Definition Syntax](https://github.com/aclavio/marklogic-state-conductor/wiki/State-Machine-Definition-Syntax) for more information.
 
-## Query to run before deploying, to remove old roles <a name="oldRoles"></a>
+## Query to run before deploying, to remove old roles<a name="oldRoles"></a>
 
 Run this query on each environment before deploying.
 
