@@ -1,9 +1,9 @@
 The update from State conductor 0.x.x to 1.0.0 is a major change because the code, files and vernacular has been changed to align more fulling to amazon state language. Here is a list of the changes that are needed in order to upgrade to 1.0.0
 
-* [Change the mlBundle to 1.0.0 in the dependencies section of the build.gradle file](mlBundle)
-* [Update 0.x.x flow files to state machine files](flowFiles)
-* [Query to run before deploying to remove old roles](oldRoles)
-* [Clean up](cleanUp)
+* [Change the mlBundle to 1.0.0 in the dependencies section of the build.gradle file](#mlBundle)
+* [Update 0.x.x flow files to state machine files](#flowFiles)
+* [Query to run before deploying to remove old roles](#oldRoles)
+* [Clean up](#cleanUp)
 
 
 ## Change the mlBundle to 1.0.0 in the dependencies section of the build.gradle file <a name="mlBundle"></a>	
