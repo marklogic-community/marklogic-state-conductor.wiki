@@ -17,12 +17,12 @@ maven {
 Add the mlBundle as a `dependency`
 
 ```
-mlBundle "com.marklogic:marklogic-state-conductor:0.8.0"
+mlBundle "com.marklogic:marklogic-state-conductor:1.0.0"
 ```
 
 ## Create State Machine definitions
 
-Next you must define one or more state machine's to process your data. By default, state machines are loaded into you project's content database under a folder named `state-conductor-state-machine`. Within your project's `src/main` directory, create a `ml-data` directory if one does not already exist. Then within that folder, create a `state-conductor-state-machine` sub-directory; This is where you should place any state machines you create. Utilizing this folder will also ensure state machine definitions will be deployed with the correct collections and permissions.
+Next you must define one or more state machine's to process your data. By default, state machines are loaded into you project's content database under a folder named `state-machine`. Within your project's `src/main` directory, create a `ml-data` directory if one does not already exist. Then within that folder, create a `state-machine` sub-directory; This is where you should place any state machines you create. Utilizing this folder will also ensure state machine definitions will be deployed with the correct collections and permissions.
 
 Create one or more state machines using the supported [syntax](https://github.com/aclavio/marklogic-state-conductor/wiki/State-Machine-Definition-Syntax). Your state machine definitions should be saved using a `.asl.json` extension. Your state machines's states can be composed using the [built-in action modules](https://github.com/aclavio/marklogic-state-conductor/wiki/Included-Action-Modules), and/or custom action and condition modules. See the `state-conductor-examples` project for [examples](https://github.com/aclavio/marklogic-state-conductor/tree/develop/state-conductor-example/src/main/ml-data/state-conductor-flow).
 
@@ -76,7 +76,7 @@ Adjust for your environment as needed. The hostname and port should be that of y
 Start the driver:
 
 ```
-java -jar state-conductor-dataservices-0.8.0.jar --config application.properties
+java -jar state-conductor-dataservices-1.0.0.jar --config application.properties
 ```
 
 ## Add Data
