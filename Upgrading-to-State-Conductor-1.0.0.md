@@ -1,4 +1,4 @@
-The update from State conductor 0.x.x to 1.0.0 is a major change because the code, files and vernacular has been changed to align more fulling to amazon state language. Here is a list of the changes that are needed in order to upgrade to 1.0.0
+The update from State Conductor 0.x.x to 1.0.0 is a major change because the code, files, and vernacular has been changed to align more fully with Amazon State Language. Here is a list of the changes that are needed in order to upgrade to 1.0.0
 
 * [Change the mlBundle to 1.0.0 in the dependencies section of the build.gradle file](#mlBundle)
 * [Update 0.x.x flow documents to state machine documents](#flowDocuments)
@@ -14,7 +14,7 @@ dependencies {
 ```
 
 ## Update 0.x.x flow documents to state machine documents <a name="flowDocuments "></a>	
-In effort to align with amazon state language the flow documents where changed to state machine documents. There location has changes as well as their name and some of the schema/properties. see [State Machine Definition Syntax](https://github.com/aclavio/marklogic-state-conductor/wiki/State-Machine-Definition-Syntax) for more information.
+In effort to align with Amazon State Language the "flow" documents are now called "State Machine" documents. Their location has changed, in addition to their name, and some of the schema/properties. see [State Machine Definition Syntax](https://github.com/aclavio/marklogic-state-conductor/wiki/State-Machine-Definition-Syntax) for more information.
 
 ## Query to run before deploying, to remove old roles<a name="oldRoles"></a>
 
