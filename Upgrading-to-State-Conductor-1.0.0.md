@@ -60,6 +60,11 @@ The upgrade is designed to be non-destructive, besides the query to remove roles
 
 * remove old State Conductor jobs database. There is a new database called State Conductor executions.
 * remove old State Conductor flow documents. In one of the Steps above you would have created new state machine documents, since these are new documents they would not remove the old documents in the content database.
+```javascript
+'use strict';
+declareUpdate();
+xdmp.directoryDelete('/state-conductor-flow/')
+```
 
 ## Errors that could happen when upgrading to 1.0.0 
 If you get an error like this the ones below then make sure that you have removed the roles with the (query)[(oldRoles). This has to be done on each environment.  
