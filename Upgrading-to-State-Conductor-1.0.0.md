@@ -24,35 +24,40 @@ Run this query on each environment before deploying.
 'use strict';
 // execute this against the security database
 declareUpdate();
-if (xdmp.databaseName(xdmp.database()) !== "Security"){
-  "Your database is not set as Security change you database to Security"
-} else {
 
-
+if (xdmp.databaseName(xdmp.database()) !== "Security") {
+  fn.error(null, "Your database is not set as Security change you database to Security");
+}
+  
 const sec = require('/MarkLogic/security.xqy');
 
 //removes all state-conductor privileges
-xdmp.privileges().toArray().map(function(item){
-  return { name: xdmp.privilegeName(item),
-           kind: xdmp.privilegeKind(item),
-           id: item
-         }
-}).filter(item => item.name.startsWith("state-conductor")).map(function(item){
-  let doc = fn.head(cts.search(cts.andQuery([cts.elementValueQuery(fn.QName("http://marklogic.com/xdmp/security","privilege-id"), item.id.toString()),cts.collectionQuery("http://marklogic.com/xdmp/privileges")])))
-  item.action = doc.xpath("sec:privilege/sec:action/text()", {"sec":"http://marklogic.com/xdmp/security"}).toString()
-  return sec.removePrivilege(item.action, item.kind)
-})
+xdmp.privileges().toArray()
+  .map((item) => {
+    return { 
+      name: xdmp.privilegeName(item),
+      kind: xdmp.privilegeKind(item),
+      id: item
+    };
+  })
+  .filter(item => item.name.startsWith("state-conductor"))
+  .forEach((item) => {
+    let doc = fn.head(cts.search(cts.andQuery([cts.elementValueQuery(fn.QName("http://marklogic.com/xdmp/security","privilege-id"), item.id.toString()),cts.collectionQuery("http://marklogic.com/xdmp/privileges")])));
+    item.action = doc.xpath("sec:privilege/sec:action/text()", {"sec":"http://marklogic.com/xdmp/security"}).toString();
+    sec.removePrivilege(item.action, item.kind);
+  });
 
 //removes all state-conductor roles
-  sec.getRoleNames().toArray().map(item => item.xpath('text()').toString()).filter(item => item.startsWith("state-conductor")).forEach(function(item){
-  //call it this way to not get conflicing updates
-  let uri = cts.uris(null,null,cts.andQuery([cts.elementValueQuery(fn.QName("http://marklogic.com/xdmp/security","role-name"), item),cts.collectionQuery("http://marklogic.com/xdmp/roles")]))
-  sec.removeRoleFromUsers(item);
-  sec.removeRoleFromAmps(item);
-  xdmp.documentDelete(uri);
-})
-
-}
+sec.getRoleNames().toArray()
+  .map(item => item.xpath('text()').toString())
+  .filter(item => item.startsWith("state-conductor"))
+  .forEach((item) => {
+    //call it this way to not get conflicing updates
+    let uri = cts.uris(null,null,cts.andQuery([cts.elementValueQuery(fn.QName("http://marklogic.com/xdmp/security","role-name"), item),cts.collectionQuery("http://marklogic.com/xdmp/roles")]))
+    sec.removeRoleFromUsers(item);
+    sec.removeRoleFromAmps(item);
+    xdmp.documentDelete(uri);
+  });
 ```
 
 ## Clean up<a name="cleanUp"></a>
